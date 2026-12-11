@@ -3306,15 +3306,6 @@ export default function App() {
                                     </div>
                                   </div>
 
-                                  {item.notaTesorero && (
-                                    <div className="bg-indigo-50/80 border border-indigo-100 p-2.5 rounded-xl text-xs text-indigo-950 flex items-start gap-2">
-                                      <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-                                      <div>
-                                        <strong className="font-bold">Mensaje de Tesorería / Devolución:</strong> {item.notaTesorero}
-                                      </div>
-                                    </div>
-                                  )}
-
                                   {inv.esUnidades && (
                                     <div className="pt-2 border-t border-slate-200 space-y-2.5">
                                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
@@ -5025,82 +5016,79 @@ export default function App() {
 
                 {pastorTab === 'NOTAS' && (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div className="lg:col-span-5">
-                      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                        <h3 className="text-base font-bold text-slate-900 mb-1">Publicar Nota o Directriz Pastoral</h3>
-                        <p className="text-xs text-slate-500 mb-4">Este mensaje aparecerá destacado en el panel principal de Tesorería.</p>
+                    <div className="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                      <h3 className="text-base font-bold text-slate-900 mb-1">Publicar Nota o Directriz Pastoral</h3>
+                      <p className="text-xs text-slate-500 mb-4">
+                        Este mensaje aparecerá destacado en la pantalla principal de Tesorería.
+                      </p>
 
-                        <form onSubmit={handleAgregarNotaPastoral} className="space-y-4">
-                          <div>
-                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Nivel de Prioridad</label>
-                            <select
-                              value={nuevaNotaPastoralPrioridad}
-                              onChange={(e) => setNuevaNotaPastoralPrioridad(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold"
-                            >
-                              <option value="INFORMATIVA">Informativa / Recomendación</option>
-                              <option value="URGENTE">Urgente / Prioritaria</option>
-                            </select>
-                          </div>
-
-                          <div>
-                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Contenido de la Nota</label>
-                            <textarea
-                              rows="4"
-                              required
-                              placeholder="Ej. Priorizar fondo de ayuda social este mes, o preparar informe para junta..."
-                              value={nuevaNotaPastoralTexto}
-                              onChange={(e) => setNuevaNotaPastoralTexto(e.target.value)}
-                              className="w-full p-3 rounded-xl border border-slate-300 text-sm bg-white"
-                            ></textarea>
-                          </div>
-
-                          <button
-                            type="submit"
-                            className="w-full py-3 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-xs shadow-md"
+                      <form onSubmit={handleAgregarNotaPastoral} className="space-y-4">
+                        <div>
+                          <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Prioridad</label>
+                          <select
+                            value={nuevaNotaPastoralPrioridad}
+                            onChange={(e) => setNuevaNotaPastoralPrioridad(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold"
                           >
-                            Publicar Nota Pastoral
-                          </button>
-                        </form>
-                      </div>
+                            <option value="INFORMATIVA">Informativa / Directriz General</option>
+                            <option value="URGENTE">Urgente / Prioritaria</option>
+                          </select>
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Mensaje para Tesorería</label>
+                          <textarea
+                            rows="4"
+                            required
+                            placeholder="Ej. Priorizar este mes el fondo de mantenimiento del templo antes de aprobar gastos extraordinarios..."
+                            value={nuevaNotaPastoralTexto}
+                            onChange={(e) => setNuevaNotaPastoralTexto(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                          ></textarea>
+                        </div>
+
+                        <button
+                          type="submit"
+                          className="w-full py-3 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-sm shadow-md transition-all"
+                        >
+                          Publicar Nota Pastoral
+                        </button>
+                      </form>
                     </div>
 
-                    <div className="lg:col-span-7">
-                      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
-                        <h3 className="text-base font-bold text-slate-900">Notas Pastorales Publicadas</h3>
-
-                        {(configuracionApp.notasPastorales || []).length === 0 ? (
-                          <div className="text-center py-10 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                            <p className="text-sm text-slate-500 font-semibold">No hay notas pastorales activas en este momento.</p>
-                          </div>
-                        ) : (
-                          <div className="space-y-3">
-                            {(configuracionApp.notasPastorales || []).map((nota) => (
-                              <div key={nota.id} className="p-4 rounded-xl bg-amber-50/60 border border-amber-200 flex items-start justify-between gap-3">
-                                <div className="space-y-1">
-                                  <div className="flex items-center gap-2">
-                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                      nota.prioridad === 'URGENTE' ? 'bg-rose-100 text-rose-800' : 'bg-amber-200 text-amber-950'
-                                    }`}>
-                                      {nota.prioridad}
-                                    </span>
-                                    <span className="text-xs text-slate-500">{nota.fecha} • {nota.autor}</span>
-                                  </div>
-                                  <p className="text-sm text-slate-800 font-medium">{nota.contenido}</p>
+                    <div className="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                      <h3 className="text-base font-bold text-slate-900">Notas Pastorales Activas</h3>
+                      {(configuracionApp.notasPastorales || []).length === 0 ? (
+                        <div className="text-center py-10 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                          <p className="text-sm text-slate-500 font-semibold">No hay notas pastorales activas en este momento.</p>
+                        </div>
+                      ) : (
+                        <div className="space-y-3">
+                          {(configuracionApp.notasPastorales || []).map((nota) => (
+                            <div key={nota.id} className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 flex items-start justify-between gap-3">
+                              <div className="space-y-1">
+                                <div className="flex items-center gap-2">
+                                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                    nota.prioridad === 'URGENTE' ? 'bg-rose-600 text-white' : 'bg-amber-200 text-amber-950'
+                                  }`}>
+                                    {nota.prioridad}
+                                  </span>
+                                  <span className="text-xs text-slate-500">{nota.fecha} • Por {nota.autor}</span>
                                 </div>
-                                <button
-                                  type="button"
-                                  onClick={() => handleEliminarNotaPastoral(nota.id)}
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                                  title="Eliminar nota"
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </button>
+                                <p className="text-sm text-slate-800 font-medium">{nota.contenido}</p>
                               </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                              <button
+                                type="button"
+                                onClick={() => handleEliminarNotaPastoral(nota.id)}
+                                className="p-2 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 shrink-0"
+                                title="Eliminar nota"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}
@@ -5109,7 +5097,7 @@ export default function App() {
           </>
         )}
 
-        {/* ================= ROL 4: ADMINISTRADOR ================= */}
+        {/* ================= ROL 4: ADMINISTRADOR DEL SISTEMA ================= */}
         {activeRole === 'ADMINISTRADOR' && (
           <>
             {!usuarioLogueadoAdmin ? (
@@ -5117,9 +5105,9 @@ export default function App() {
                 <div className="w-14 h-14 bg-sky-100 text-sky-900 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner">
                   <Settings className="w-8 h-8" />
                 </div>
-                <h2 className="text-xl font-bold text-slate-900">Administración del Sistema</h2>
+                <h2 className="text-xl font-bold text-slate-900">Panel de Administración del Sistema</h2>
                 <p className="text-sm text-slate-500 mt-1">
-                  Acceso técnico exclusivo para gestión de usuarios, credenciales, parámetros y respaldos.
+                  Control exclusivo para configuración institucional, usuarios, categorías de ingresos/gastos y respaldo de base de datos.
                 </p>
 
                 <form onSubmit={handleAdminLogin} className="mt-6 space-y-4 text-left">
@@ -5164,7 +5152,7 @@ export default function App() {
                   <div className="flex items-center gap-2.5">
                     <span className="w-3 h-3 rounded-full bg-sky-400 animate-ping"></span>
                     <span className="text-sm font-bold">
-                      Administrador Técnico Activo: <span className="text-sky-300 underline">{usuarioLogueadoAdmin.nombre}</span>
+                      Administrador Conectado: <span className="text-sky-300 underline">{usuarioLogueadoAdmin.nombre}</span>
                     </span>
                   </div>
                   <button
@@ -5183,8 +5171,8 @@ export default function App() {
                       adminTab === 'CONFIG' ? 'bg-indigo-950 text-white shadow-xs' : 'bg-white text-slate-600 border hover:bg-slate-50'
                     }`}
                   >
-                    <Edit3 className="w-4 h-4 text-sky-400" />
-                    <span>Configuración General y Categorías</span>
+                    <Settings className="w-4 h-4 text-sky-400" />
+                    <span>Configuración General y Parámetros</span>
                   </button>
 
                   <button
@@ -5203,282 +5191,162 @@ export default function App() {
                   </button>
 
                   <button
+                    onClick={() => setAdminTab('CATEGORIAS')}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${
+                      adminTab === 'CATEGORIAS' ? 'bg-indigo-950 text-white shadow-xs' : 'bg-white text-slate-600 border hover:bg-slate-50'
+                    }`}
+                  >
+                    <Tags className="w-4 h-4 text-amber-400" />
+                    <span>Categorías ({categoriasDisponibles.length + categoriasIngresoDirectoDisponibles.length})</span>
+                  </button>
+
+                  <button
                     onClick={() => setAdminTab('RESPALDO')}
                     className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 ${
                       adminTab === 'RESPALDO' ? 'bg-indigo-950 text-white shadow-xs' : 'bg-white text-slate-600 border hover:bg-slate-50'
                     }`}
                   >
-                    <Database className="w-4 h-4 text-amber-400" />
-                    <span>Respaldo y Restauración JSON</span>
+                    <Database className="w-4 h-4 text-emerald-400" />
+                    <span>Respaldo / Restauración BD</span>
                   </button>
                 </div>
 
                 {adminTab === 'CONFIG' && (
-                  <div className="max-w-3xl mx-auto space-y-6">
-                    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-                      <h3 className="text-base font-bold text-slate-900 mb-1">Personalización y Parámetros Financieros</h3>
-                      <p className="text-xs text-slate-500 mb-6">Configura los datos de la iglesia, saldo inicial y el umbral para egresos mayores.</p>
+                  <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                    <h3 className="text-base font-bold text-slate-900 mb-1">Personalización Institucional y Reglas Financieras</h3>
+                    <p className="text-xs text-slate-500 mb-6">
+                      Define la identidad visual del sistema, el saldo base de apertura y el monto límite para exigir Visto Bueno Pastoral en egresos.
+                    </p>
 
-                      <form onSubmit={handleGuardarConfiguracionApp} className="space-y-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div>
-                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre Oficial de la Iglesia (Para Actas)</label>
-                            <input
-                              type="text"
-                              required
-                              value={adminConfigIglesia}
-                              onChange={(e) => setAdminConfigIglesia(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold"
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Título Principal del Sistema</label>
-                            <input
-                              type="text"
-                              required
-                              value={adminConfigTitulo}
-                              onChange={(e) => setAdminConfigTitulo(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
-                            />
-                          </div>
-                        </div>
-
+                    <form onSubmit={handleGuardarConfiguracionApp} className="space-y-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Subtítulo / Lema Institucional</label>
+                          <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre Oficial de la Iglesia (Para Actas)</label>
                           <input
                             type="text"
                             required
-                            value={adminConfigSubtitulo}
-                            onChange={(e) => setAdminConfigSubtitulo(e.target.value)}
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                            value={adminConfigIglesia}
+                            onChange={(e) => setAdminConfigIglesia(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold"
                           />
                         </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <div>
-                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Saldo Inicial Global de Caja ($)</label>
-                            <input
-                              type="number"
-                              required
-                              value={adminConfigSaldoInicialGlobal}
-                              onChange={(e) => setAdminConfigSaldoInicialGlobal(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-extrabold text-indigo-950"
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Umbral Egreso Mayor (Visto Bueno Pastoral $)</label>
-                            <input
-                              type="number"
-                              min="0"
-                              step="1000"
-                              required
-                              value={adminConfigUmbralEgreso}
-                              onChange={(e) => setAdminConfigUmbralEgreso(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-extrabold text-amber-900"
-                            />
-                          </div>
-                        </div>
-
                         <div>
-                          <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Enlace URL del Logo (Opcional)</label>
+                          <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Título Principal en Encabezado</label>
                           <input
-                            type="url"
-                            placeholder="https://ejemplo.com/mi-logo.png"
-                            value={adminConfigLogoUrl}
-                            onChange={(e) => setAdminConfigLogoUrl(e.target.value)}
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                            type="text"
+                            required
+                            value={adminConfigTitulo}
+                            onChange={(e) => setAdminConfigTitulo(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold"
                           />
                         </div>
-
-                        <button
-                          type="submit"
-                          className="w-full py-3.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-sm shadow-md mt-4"
-                        >
-                          Guardar Configuración General
-                        </button>
-                      </form>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-5">
-                      <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <div className="p-2.5 bg-indigo-50 text-indigo-900 rounded-xl">
-                          <Tags className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <h3 className="text-base font-bold text-slate-900">Categorías de Gastos / Egresos (Tesorería)</h3>
-                          <p className="text-xs text-slate-500">Agrega, modifica o elimina las categorías que aparecen en el formulario de salidas de Tesorería.</p>
-                        </div>
                       </div>
 
-                      <form onSubmit={handleAgregarCategoriaEgreso} className="flex flex-col sm:flex-row gap-2">
+                      <div>
+                        <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Subtítulo del Encabezado</label>
                         <input
                           type="text"
-                          placeholder="Nueva categoría de gasto (Ej. Diezmo Nacional, Eventos Juveniles...)"
-                          value={nuevaCategoriaInput}
-                          onChange={(e) => setNuevaCategoriaInput(e.target.value)}
-                          className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                          value={adminConfigSubtitulo}
+                          onChange={(e) => setAdminConfigSubtitulo(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                         />
-                        <button
-                          type="submit"
-                          className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 shrink-0"
-                        >
-                          <PlusCircle className="w-4 h-4" />
-                          Agregar Categoría
-                        </button>
-                      </form>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {categoriasDisponibles.map((cat, idx) => (
-                          <div key={`${cat}-${idx}`} className="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                            {editandoCategoriaIdx === idx ? (
-                              <div className="flex items-center gap-1.5 flex-1">
-                                <input
-                                  type="text"
-                                  value={editandoCategoriaValor}
-                                  onChange={(e) => setEditandoCategoriaValor(e.target.value)}
-                                  className="flex-1 px-2.5 py-1 rounded-lg border border-indigo-400 text-xs font-bold bg-white"
-                                  autoFocus
-                                />
-                                <button
-                                  type="button"
-                                  onClick={() => handleGuardarEdicionCategoria(idx)}
-                                  className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold"
-                                >
-                                  OK
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setEditandoCategoriaIdx(null)}
-                                  className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold"
-                                >
-                                  X
-                                </button>
-                              </div>
-                            ) : (
-                              <>
-                                <span className="text-xs font-bold text-slate-800">{cat}</span>
-                                <div className="flex items-center gap-1">
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setEditandoCategoriaIdx(idx);
-                                      setEditandoCategoriaValor(cat);
-                                    }}
-                                    className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-900 hover:bg-indigo-50"
-                                    title="Editar categoría"
-                                  >
-                                    <Edit3 className="w-3.5 h-3.5" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleEliminarCategoriaEgreso(idx)}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                                    title="Eliminar categoría"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              </>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 space-y-5">
-                      <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <div className="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl">
-                          <Tags className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <h3 className="text-base font-bold text-slate-900">Categorías de Ingresos Directos (Tesorería)</h3>
-                          <p className="text-xs text-slate-500">Agrega, modifica o elimina las categorías disponibles al registrar un ingreso directo en Tesorería.</p>
-                        </div>
                       </div>
 
-                      <form onSubmit={handleAgregarCategoriaIngresoDirecto} className="flex flex-col sm:flex-row gap-2">
+                      <div>
+                        <label className="block text-xs font-bold uppercase text-slate-600 mb-1">URL del Escudo / Logo (Opcional)</label>
                         <input
-                          type="text"
-                          placeholder="Nueva categoría de ingreso (Ej. Ofrenda Misionera, Primicias...)"
-                          value={nuevaCategoriaIngresoInput}
-                          onChange={(e) => setNuevaCategoriaIngresoInput(e.target.value)}
-                          className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                          type="url"
+                          placeholder="https://ejemplo.com/logo.png"
+                          value={adminConfigLogoUrl}
+                          onChange={(e) => setAdminConfigLogoUrl(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                         />
-                        <button
-                          type="submit"
-                          className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 shrink-0"
-                        >
-                          <PlusCircle className="w-4 h-4" />
-                          Agregar Categoría
-                        </button>
-                      </form>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        {categoriasIngresoDirectoDisponibles.map((cat, idx) => (
-                          <div key={`ing-${cat}-${idx}`} className="flex items-center justify-between gap-2 p-3 rounded-xl bg-emerald-50/40 border border-emerald-200/70">
-                            {editandoCategoriaIngresoIdx === idx ? (
-                              <div className="flex items-center gap-1.5 flex-1">
-                                <input
-                                  type="text"
-                                  value={editandoCategoriaIngresoValor}
-                                  onChange={(e) => setEditandoCategoriaIngresoValor(e.target.value)}
-                                  className="flex-1 px-2.5 py-1 rounded-lg border border-emerald-400 text-xs font-bold bg-white"
-                                  autoFocus
-                                />
-                                <button
-                                  type="button"
-                                  onClick={() => handleGuardarEdicionCategoriaIngresoDirecto(idx)}
-                                  className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold"
-                                >
-                                  OK
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setEditandoCategoriaIngresoIdx(null)}
-                                  className="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold"
-                                >
-                                  X
-                                </button>
-                              </div>
-                            ) : (
-                              <>
-                                <span className="text-xs font-bold text-slate-800">{cat}</span>
-                                <div className="flex items-center gap-1">
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setEditandoCategoriaIngresoIdx(idx);
-                                      setEditandoCategoriaIngresoValor(cat);
-                                    }}
-                                    className="p-1.5 rounded-lg text-slate-500 hover:text-emerald-800 hover:bg-emerald-100"
-                                    title="Editar categoría de ingreso"
-                                  >
-                                    <Edit3 className="w-3.5 h-3.5" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleEliminarCategoriaIngresoDirecto(idx)}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                                    title="Eliminar categoría de ingreso"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                </div>
-                              </>
-                            )}
-                          </div>
-                        ))}
                       </div>
-                    </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+                        <div className="bg-amber-50/70 p-4 rounded-xl border border-amber-200">
+                          <label className="block text-xs font-bold uppercase text-amber-950 mb-1">Saldo Inicial Global de Caja ($)</label>
+                          <input
+                            type="number"
+                            step="100"
+                            value={adminConfigSaldoInicialGlobal}
+                            onChange={(e) => setAdminConfigSaldoInicialGlobal(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 text-sm font-extrabold text-slate-900 bg-white"
+                          />
+                          <p className="text-[11px] text-amber-900 mt-1">
+                            Base histórica antes del primer movimiento del sistema.
+                          </p>
+                        </div>
+
+                        <div className="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200">
+                          <label className="block text-xs font-bold uppercase text-indigo-950 mb-1">Umbral Visto Bueno Pastoral ($)</label>
+                          <input
+                            type="number"
+                            min="0"
+                            step="1000"
+                            value={adminConfigUmbralEgreso}
+                            onChange={(e) => setAdminConfigUmbralEgreso(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-indigo-300 text-sm font-extrabold text-slate-900 bg-white"
+                          />
+                          <p className="text-[11px] text-indigo-900 mt-1">
+                            Todo gasto igual o superior a este valor requerirá aprobación del Pastor (0 = desactivado).
+                          </p>
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        className="w-full py-3.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-sm shadow-md transition-all mt-4"
+                      >
+                        Guardar Configuración del Sistema
+                      </button>
+                    </form>
                   </div>
                 )}
 
                 {adminTab === 'USUARIOS' && (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <div className="lg:col-span-5">
-                      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                  <div className="space-y-6">
+                    {alertasAdmin > 0 && (
+                      <div className="bg-amber-50 rounded-2xl border-2 border-amber-300 p-5 shadow-sm">
+                        <h3 className="font-bold text-amber-950 text-sm mb-3 flex items-center gap-2">
+                          <KeyRound className="w-4 h-4 text-amber-700" />
+                          Solicitudes de Restablecimiento de Contraseña ({alertasAdmin})
+                        </h3>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                          {(usuariosSistema || [])
+                            .filter((u) => u && u.solicitudClave)
+                            .map((u) => (
+                              <div key={u.id} className="bg-white p-3.5 rounded-xl border border-amber-300 shadow-xs flex flex-col justify-between gap-2">
+                                <div>
+                                  <span className="text-xs font-bold text-slate-900 block">{u.nombre}</span>
+                                  <span className="text-[11px] text-slate-500">Usuario: <strong>{u.usuario}</strong> ({u.rol})</span>
+                                </div>
+                                <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleAutorizarCambioClave(u.id, true)}
+                                    className="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                                  >
+                                    Autorizar Cambio
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleAutorizarCambioClave(u.id, false)}
+                                    className="py-1.5 px-2.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs"
+                                  >
+                                    Ignorar
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                      <div className="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
                         <h3 className="text-base font-bold text-slate-900 mb-1">Crear Nuevo Usuario del Sistema</h3>
-                        <p className="text-xs text-slate-500 mb-4">Asigna credenciales a Recaudadores, Tesoreros, Pastores o Administradores.</p>
+                        <p className="text-xs text-slate-500 mb-4">Asigna credenciales y rol (Recaudador, Tesorero, Pastor o Administrador).</p>
 
                         <form onSubmit={handleCrearUsuarioSistema} className="space-y-4">
                           <div>
@@ -5486,32 +5354,32 @@ export default function App() {
                             <input
                               type="text"
                               required
-                              placeholder="Ej. Hna. Ana María Torres"
+                              placeholder="Ej. Hna. Laura Méndez"
                               value={nuevoUserNombre}
                               onChange={(e) => setNuevoUserNombre(e.target.value)}
                               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Usuario (Alias de ingreso)</label>
+                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Alias de Usuario (Para entrar)</label>
                             <input
                               type="text"
                               required
-                              placeholder="Ej. ana"
+                              placeholder="Ej. laura"
                               value={nuevoUserAlias}
                               onChange={(e) => setNuevoUserAlias(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-mono"
+                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Contraseña / Clave</label>
+                            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Contraseña Inicial</label>
                             <input
                               type="text"
                               required
                               placeholder="Ej. 2026"
                               value={nuevoUserClave}
                               onChange={(e) => setNuevoUserClave(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-mono"
+                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
                             />
                           </div>
                           <div>
@@ -5519,12 +5387,12 @@ export default function App() {
                             <select
                               value={nuevoUserRol}
                               onChange={(e) => setNuevoUserRol(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
+                              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold"
                             >
                               <option value="RECAUDADOR">Recaudador</option>
-                              <option value="TESORERO">Tesorero(a)</option>
-                              <option value="PASTOR">Pastor (Auditoría y Cierres)</option>
-                              <option value="ADMINISTRADOR">Administrador Técnico</option>
+                              <option value="TESORERO">Tesorero</option>
+                              <option value="PASTOR">Pastor</option>
+                              <option value="ADMINISTRADOR">Administrador</option>
                             </select>
                           </div>
 
@@ -5537,87 +5405,63 @@ export default function App() {
                           </button>
                         </form>
                       </div>
-                    </div>
 
-                    <div className="lg:col-span-7">
-                      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-                        <h3 className="text-base font-bold text-slate-900 mb-4">Cuentas Registradas y Permisos de Clave</h3>
+                      <div className="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <h3 className="text-base font-bold text-slate-900 mb-4">Cuentas Registradas en el Sistema</h3>
 
                         <div className="space-y-3">
                           {(usuariosSistema || []).map((u) => {
                             if (!u) return null;
                             return (
-                              <div key={u.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                              <div key={u.id} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="font-bold text-slate-900 text-sm">{u.nombre}</span>
-                                    <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                                    <span className="font-bold text-sm text-slate-900">{u.nombre}</span>
+                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                       u.rol === 'PASTOR'
-                                        ? 'bg-amber-100 text-amber-900'
+                                        ? 'bg-amber-200 text-amber-950'
                                         : u.rol === 'ADMINISTRADOR'
-                                        ? 'bg-sky-100 text-sky-900'
+                                        ? 'bg-sky-200 text-sky-950'
                                         : u.rol === 'TESORERO'
-                                        ? 'bg-emerald-100 text-emerald-900'
-                                        : 'bg-indigo-100 text-indigo-900'
+                                        ? 'bg-indigo-100 text-indigo-900'
+                                        : 'bg-slate-200 text-slate-800'
                                     }`}>
                                       {u.rol}
                                     </span>
-                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                                      u.activo ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
-                                    }`}>
-                                      {u.activo ? 'Activo' : 'Inactivo'}
-                                    </span>
+                                    {!u.activo && (
+                                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">
+                                        INACTIVO
+                                      </span>
+                                    )}
                                   </div>
-                                  <div className="text-xs text-slate-500 mt-1 font-mono">
-                                    Usuario: <strong>{u.usuario}</strong> | Clave: <strong>{u.clave}</strong>
-                                  </div>
-                                  {u.solicitudClave && (
-                                    <span className="inline-block mt-1 text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded animate-pulse">
-                                      ¡Solicita permiso para cambiar su clave!
-                                    </span>
-                                  )}
+                                  <span className="text-xs text-slate-500 block mt-0.5">
+                                    Usuario: <strong className="font-mono">{u.usuario}</strong> | Clave: <strong className="font-mono text-slate-700">{u.clave}</strong>
+                                  </span>
                                 </div>
 
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  {u.solicitudClave && (
-                                    <>
-                                      <button
-                                        onClick={() => handleAutorizarCambioClave(u.id, true)}
-                                        className="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs shadow-xs"
-                                      >
-                                        Autorizar Cambio
-                                      </button>
-                                      <button
-                                        onClick={() => handleAutorizarCambioClave(u.id, false)}
-                                        className="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white font-bold text-xs shadow-xs"
-                                      >
-                                        Rechazar
-                                      </button>
-                                    </>
-                                  )}
-
+                                <div className="flex items-center gap-2">
                                   <button
                                     type="button"
                                     onClick={() => openEditarUsuarioModal(u)}
-                                    className="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100 font-bold text-xs flex items-center gap-1"
-                                    title="Modificar usuario, rol o clave"
+                                    className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-xs font-bold flex items-center gap-1"
                                   >
                                     <Edit3 className="w-3.5 h-3.5" />
                                     Editar
                                   </button>
-
                                   <button
+                                    type="button"
                                     onClick={() => handleToggleEstadoUsuario(u.id)}
-                                    className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-semibold text-xs text-slate-700"
+                                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                                      u.activo ? 'bg-amber-100 text-amber-900 hover:bg-amber-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                                    }`}
                                   >
-                                    {u.activo ? 'Inactivar' : 'Activar'}
+                                    {u.activo ? 'Desactivar' : 'Activar'}
                                   </button>
-
                                   <button
                                     type="button"
                                     onClick={() => setEliminarUsuarioModal(u)}
-                                    className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                                    title="Eliminar usuario del sistema"
+                                    className="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200"
+                                    title="Eliminar usuario"
                                   >
                                     <Trash2 className="w-4 h-4" />
                                   </button>
@@ -5631,6 +5475,182 @@ export default function App() {
                   </div>
                 )}
 
+                {adminTab === 'CATEGORIAS' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* CATEGORÍAS DE INGRESOS DIRECTOS */}
+                    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                      <div>
+                        <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                          <PlusCircle className="w-5 h-5 text-emerald-600" />
+                          Categorías de Ingresos Directos (Tesorería)
+                        </h3>
+                        <p className="text-xs text-slate-500 mt-1">
+                          Opciones disponibles cuando el Tesorero registra entradas directas en caja (sin recaudador).
+                        </p>
+                      </div>
+
+                      <form onSubmit={handleAgregarCategoriaIngresoDirecto} className="flex gap-2">
+                        <input
+                          type="text"
+                          required
+                          placeholder="Ej. Ofrenda Misionera, Diezmos..."
+                          value={nuevaCategoriaIngresoInput}
+                          onChange={(e) => setNuevaCategoriaIngresoInput(e.target.value)}
+                          className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                        />
+                        <button
+                          type="submit"
+                          className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm shrink-0"
+                        >
+                          + Agregar
+                        </button>
+                      </form>
+
+                      <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+                        {categoriasIngresoDirectoDisponibles.map((cat, idx) => (
+                          <div key={`${cat}-${idx}`} className="p-3 bg-slate-50/60 flex items-center justify-between gap-3">
+                            {editandoCategoriaIngresoIdx === idx ? (
+                              <div className="flex items-center gap-2 flex-1">
+                                <input
+                                  type="text"
+                                  value={editandoCategoriaIngresoValor}
+                                  onChange={(e) => setEditandoCategoriaIngresoValor(e.target.value)}
+                                  className="flex-1 px-3 py-1.5 rounded-lg border border-emerald-300 text-sm bg-white font-semibold"
+                                  autoFocus
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => handleGuardarEdicionCategoriaIngresoDirecto(idx)}
+                                  className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold"
+                                >
+                                  Guardar
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditandoCategoriaIngresoIdx(null)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold"
+                                >
+                                  Cancelar
+                                </button>
+                              </div>
+                            ) : (
+                              <>
+                                <span className="text-sm font-bold text-slate-800">{cat}</span>
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setEditandoCategoriaIngresoIdx(idx);
+                                      setEditandoCategoriaIngresoValor(cat);
+                                    }}
+                                    className="px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 text-emerald-900 border border-slate-200 text-xs font-bold"
+                                  >
+                                    Renombrar
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleEliminarCategoriaIngresoDirecto(idx)}
+                                    className="p-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200"
+                                    title="Eliminar categoría"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* CATEGORÍAS DE EGRESOS / GASTOS */}
+                    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+                      <div>
+                        <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                          <TrendingDown className="w-5 h-5 text-rose-600" />
+                          Categorías de Egresos / Gastos
+                        </h3>
+                        <p className="text-xs text-slate-500 mt-1">
+                          Opciones disponibles en el formulario de salidas de caja de Tesorería.
+                        </p>
+                      </div>
+
+                      <form onSubmit={handleAgregarCategoriaEgreso} className="flex gap-2">
+                        <input
+                          type="text"
+                          required
+                          placeholder="Ej. Transporte Pastoral, Evangelismo..."
+                          value={nuevaCategoriaInput}
+                          onChange={(e) => setNuevaCategoriaInput(e.target.value)}
+                          className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                        />
+                        <button
+                          type="submit"
+                          className="px-4 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-xs shadow-sm shrink-0"
+                        >
+                          + Agregar
+                        </button>
+                      </form>
+
+                      <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+                        {categoriasDisponibles.map((cat, idx) => (
+                          <div key={`${cat}-${idx}`} className="p-3 bg-slate-50/60 flex items-center justify-between gap-3">
+                            {editandoCategoriaIdx === idx ? (
+                              <div className="flex items-center gap-2 flex-1">
+                                <input
+                                  type="text"
+                                  value={editandoCategoriaValor}
+                                  onChange={(e) => setEditandoCategoriaValor(e.target.value)}
+                                  className="flex-1 px-3 py-1.5 rounded-lg border border-indigo-300 text-sm bg-white font-semibold"
+                                  autoFocus
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => handleGuardarEdicionCategoria(idx)}
+                                  className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold"
+                                >
+                                  Guardar
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditandoCategoriaIdx(null)}
+                                  className="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold"
+                                >
+                                  Cancelar
+                                </button>
+                              </div>
+                            ) : (
+                              <>
+                                <span className="text-sm font-bold text-slate-800">{cat}</span>
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setEditandoCategoriaIdx(idx);
+                                      setEditandoCategoriaValor(cat);
+                                    }}
+                                    className="px-2.5 py-1 rounded-lg bg-white hover:bg-indigo-50 text-indigo-900 border border-slate-200 text-xs font-bold"
+                                  >
+                                    Renombrar
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleEliminarCategoriaEgreso(idx)}
+                                    className="p-1.5 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200"
+                                    title="Eliminar categoría"
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {adminTab === 'RESPALDO' && (
                   <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between space-y-4">
@@ -5638,89 +5658,44 @@ export default function App() {
                         <div className="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-xl flex items-center justify-center">
                           <Download className="w-6 h-6" />
                         </div>
-                        <h3 className="text-base font-bold text-slate-900">Exportar Copia de Seguridad (JSON)</h3>
+                        <h3 className="text-base font-bold text-slate-900">Exportar Respaldo Completo (JSON)</h3>
                         <p className="text-xs text-slate-500">
-                          Descarga un archivo completo con todos los movimientos del libro, usuarios, configuración y actas de cierre.
+                          Descarga una copia de seguridad íntegra con todos los movimientos ({movimientos.length}), usuarios ({usuariosSistema.length}), configuración y actas de cierre ({cierresMensuales.length}).
                         </p>
                       </div>
+
                       <button
                         type="button"
                         onClick={handleDescargarRespaldoJSON}
                         className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2"
                       >
                         <Download className="w-4 h-4" />
-                        Descargar Respaldo Completo (.json)
+                        Descargar Copia de Seguridad (.JSON)
                       </button>
                     </div>
 
                     <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between space-y-4">
                       <div className="space-y-2">
-                        <div className="w-12 h-12 bg-amber-100 text-amber-800 rounded-xl flex items-center justify-center">
+                        <div className="w-12 h-12 bg-sky-100 text-sky-800 rounded-xl flex items-center justify-center">
                           <Upload className="w-6 h-6" />
                         </div>
-                        <h3 className="text-base font-bold text-slate-900">Restaurar desde Archivo JSON</h3>
+                        <h3 className="text-base font-bold text-slate-900">Restaurar desde Copia JSON</h3>
                         <p className="text-xs text-slate-500">
-                          Carga una copia de seguridad previamente descargada para restaurar el estado completo en Supabase.
+                          Carga un archivo <code>.json</code> exportado previamente para recuperar o migrar la base de datos en Supabase.
                         </p>
                       </div>
 
-                      <div>
-                        <label className="w-full py-3 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2 cursor-pointer">
-                          <Upload className="w-4 h-4" />
-                          Seleccionar Archivo .json
-                          <input
-                            type="file"
-                            accept=".json,application/json"
-                            onChange={handleSeleccionarArchivoJSON}
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
+                      <label className="w-full py-3 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <Upload className="w-4 h-4" />
+                        Seleccionar Archivo JSON...
+                        <input
+                          type="file"
+                          accept=".json,application/json"
+                          onChange={handleSeleccionarArchivoJSON}
+                          className="hidden"
+                        />
+                      </label>
                     </div>
-
-                    {jsonBackupPreview && (
-                      <div className="md:col-span-2 bg-amber-50 border-2 border-amber-400 rounded-2xl p-6 space-y-4">
-                        <div className="flex items-center justify-between">
-                          <h4 className="font-bold text-amber-950 text-sm">Vista Previa de Restauración: {jsonBackupPreview.nombreArchivo}</h4>
-                          <button onClick={() => setJsonBackupPreview(null)} className="text-slate-500 hover:text-slate-900">
-                            <X className="w-4 h-4" />
-                          </button>
-                        </div>
-                        <div className="grid grid-cols-3 gap-3 text-xs bg-white p-3 rounded-xl border border-amber-200 text-center">
-                          <div>
-                            <span className="text-slate-400 block">Movimientos</span>
-                            <span className="font-extrabold text-slate-900 text-sm">{jsonBackupPreview.totalMovimientos}</span>
-                          </div>
-                          <div>
-                            <span className="text-slate-400 block">Usuarios</span>
-                            <span className="font-extrabold text-slate-900 text-sm">{jsonBackupPreview.totalUsuarios}</span>
-                          </div>
-                          <div>
-                            <span className="text-slate-400 block">Actas de Cierre</span>
-                            <span className="font-extrabold text-slate-900 text-sm">{jsonBackupPreview.totalCierres}</span>
-                          </div>
-                        </div>
-                        <p className="text-xs text-amber-900">
-                          <strong>Advertencia:</strong> Esta acción reemplazará los datos actuales en la nube por los del archivo seleccionado.
-                        </p>
-                        <div className="flex justify-end gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setJsonBackupPreview(null)}
-                            className="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs"
-                          >
-                            Cancelar
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleConfirmarRestauracionJSON}
-                            className="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm"
-                          >
-                            Confirmar y Restaurar Base de Datos
-                          </button>
-                        </div>
-                      </div>
-                    )}
                   </div>
                 )}
               </div>
@@ -5732,31 +5707,25 @@ export default function App() {
       {/* ================= MODALES DEL SISTEMA ================= */}
 
       {showSaldoInicialModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
               <div className="flex items-center gap-2">
                 <Banknote className="w-5 h-5 text-emerald-400" />
                 <h3 className="font-bold text-base">Configurar Saldo Inicial de Caja</h3>
               </div>
-              <button onClick={() => setShowSaldoInicialModal(false)} className="text-indigo-200 hover:text-white">
+              <button onClick={() => setShowSaldoInicialModal(false)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
-
             <form onSubmit={handleGuardarSaldoInicialMes} className="p-6 space-y-4">
-              <div className="bg-indigo-50 p-3.5 rounded-xl border border-indigo-100 text-xs text-indigo-950 space-y-1">
-                <p>
-                  Define el dinero base que existía en caja antes de los ingresos registrados.
-                </p>
-                <p className="text-[11px] text-indigo-700">
-                  <strong>Saldo Total en Caja</strong> = Saldo Inicial + Total Entradas - Total Salidas Netas.
-                </p>
-              </div>
+              <p className="text-xs text-slate-600">
+                Ajusta el dinero base con el que arranca la caja ({modoVistaCaja === 'MENSUAL' ? `Mes ${mesSaldoInicialModal}` : 'Base Acumulada Global'}).
+              </p>
 
               {modoVistaCaja === 'MENSUAL' && (
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Mes Correspondiente</label>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Mes de Caja</label>
                   <input
                     type="month"
                     required
@@ -5765,7 +5734,7 @@ export default function App() {
                       const nuevoMes = e.target.value;
                       setMesSaldoInicialModal(nuevoMes);
                       const saldosMap = configuracionApp.saldosInicialesPorMes || {};
-                      const val = saldosMap[nuevoMes] !== undefined ? saldosMap[nuevoMes] : configuracionApp.saldoInicialGlobal || 0;
+                      const val = saldosMap[nuevoMes] !== undefined ? saldosMap[nuevoMes] : (configuracionApp.saldoInicialGlobal || 0);
                       setValorSaldoInicialModalInput(String(val));
                     }}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white"
@@ -5774,31 +5743,29 @@ export default function App() {
               )}
 
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
-                  Valor del Saldo Inicial ($)
-                </label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Saldo Inicial ($)</label>
                 <input
                   type="number"
+                  step="100"
                   required
-                  placeholder="Ej. 500000"
                   value={valorSaldoInicialModalInput}
                   onChange={(e) => setValorSaldoInicialModalInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-extrabold text-indigo-950 bg-white"
+                  className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-lg font-extrabold text-indigo-950 bg-indigo-50/40"
                   autoFocus
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowSaldoInicialModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700 shadow-sm"
                 >
                   Guardar Saldo Inicial
                 </button>
@@ -5808,55 +5775,179 @@ export default function App() {
         </div>
       )}
 
-      {sobranteLibroModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-emerald-700 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Devolver Sobrante de Egreso a Caja</h3>
-              <button onClick={() => setSobranteLibroModal(null)} className="text-emerald-100 hover:text-white">
+      {jsonBackupPreview && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Confirmar Restauración de Base de Datos</h3>
+              <button onClick={() => setJsonBackupPreview(null)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleConfirmarSobranteLibro} className="p-6 space-y-4">
-              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-1">
-                <div>Egreso: <strong className="text-slate-900">{sobranteLibroModal.id} • {sobranteLibroModal.actividad}</strong></div>
-                <div>Valor Entregado Inicialmente: <strong>{formatCOP(sobranteLibroModal.montoSalida)}</strong></div>
-                {Number(sobranteLibroModal.montoSobranteDevuelto) > 0 && (
-                  <div className="text-emerald-700">Ya devuelto anteriormente: <strong>{formatCOP(sobranteLibroModal.montoSobranteDevuelto)}</strong></div>
-                )}
+            <div className="p-6 space-y-4">
+              <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-950">
+                <strong>Atención:</strong> Esta acción reemplazará los datos actuales en la nube por los contenidos en el archivo seleccionado.
               </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Valor del Sobrante a Reintegrar ($)</label>
-                <input
-                  type="number"
-                  min="100"
-                  step="100"
-                  required
-                  placeholder="Ej. 25000"
-                  value={valorSobranteLibroInput}
-                  onChange={(e) => setValorSobranteLibroInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-extrabold text-emerald-800 bg-white"
-                  autoFocus
-                />
-                <span className="text-[11px] text-slate-500 mt-1 block">
-                  Este valor se restará del gasto neto y se sumará automáticamente al saldo disponible en caja.
-                </span>
+              <div className="text-xs text-slate-700 space-y-1 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <p>Archivo: <strong>{jsonBackupPreview.nombreArchivo}</strong></p>
+                <p>Fecha exportación: <strong>{jsonBackupPreview.fechaExportacion}</strong></p>
+                <p>Movimientos a restaurar: <strong>{jsonBackupPreview.totalMovimientos}</strong></p>
+                <p>Usuarios incluidos: <strong>{jsonBackupPreview.totalUsuarios}</strong></p>
+                <p>Actas de cierre incluidas: <strong>{jsonBackupPreview.totalCierres}</strong></p>
               </div>
-
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setSobranteLibroModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  onClick={() => setJsonBackupPreview(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmarRestauracionJSON}
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700"
+                >
+                  Restaurar Ahora
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {editarUsuarioModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Editar Datos de Usuario</h3>
+              <button onClick={() => setEditarUsuarioModal(null)} className="text-slate-400 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form onSubmit={handleGuardarEdicionUsuario} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre Completo</label>
+                <input
+                  type="text"
+                  required
+                  value={editUserNombre}
+                  onChange={(e) => setEditUserNombre(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Alias Usuario</label>
+                  <input
+                    type="text"
+                    required
+                    value={editUserAlias}
+                    onChange={(e) => setEditUserAlias(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Contraseña</label>
+                  <input
+                    type="text"
+                    required
+                    value={editUserClave}
+                    onChange={(e) => setEditUserClave(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Rol Asignado</label>
+                <select
+                  value={editUserRol}
+                  onChange={(e) => setEditUserRol(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold"
+                >
+                  <option value="RECAUDADOR">Recaudador</option>
+                  <option value="TESORERO">Tesorero</option>
+                  <option value="PASTOR">Pastor</option>
+                  <option value="ADMINISTRADOR">Administrador</option>
+                </select>
+              </div>
+              <div className="flex items-center gap-2 pt-1">
+                <input
+                  id="chkUserActivo"
+                  type="checkbox"
+                  checked={editUserActivo}
+                  onChange={(e) => setEditUserActivo(e.target.checked)}
+                />
+                <label htmlFor="chkUserActivo" className="text-xs font-bold text-slate-700 cursor-pointer">
+                  Usuario activo (puede iniciar sesión)
+                </label>
+              </div>
+
+              <div className="flex gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEditarUsuarioModal(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700"
                 >
-                  Reintegrar a Caja
+                  Guardar Cambios
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {showCambioClaveTesoreroModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Cambiar Mi Contraseña de Tesorería</h3>
+              <button onClick={() => setShowCambioClaveTesoreroModal(false)} className="text-slate-400 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form onSubmit={handleCambiarClavePropiaTesorero} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Contraseña Actual</label>
+                <input
+                  type="password"
+                  required
+                  value={claveActualTesInput}
+                  onChange={(e) => setClaveActualTesInput(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                  autoFocus
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Nueva Contraseña</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Escribe tu nueva contraseña..."
+                  value={claveNuevaTesInput}
+                  onChange={(e) => setClaveNuevaTesInput(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
+                />
+              </div>
+              <div className="flex gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowCambioClaveTesoreroModal(false)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700"
+                >
+                  Actualizar Clave
                 </button>
               </div>
             </form>
@@ -5865,46 +5956,43 @@ export default function App() {
       )}
 
       {solicitudEdicionLibroModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
               <h3 className="font-bold text-base">Solicitar Permiso para Corregir Registro</h3>
-              <button onClick={() => setSolicitudEdicionLibroModal(null)} className="text-indigo-200 hover:text-white">
+              <button onClick={() => setSolicitudEdicionLibroModal(null)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleEnviarSolicitudEdicionLibro} className="p-6 space-y-4">
               <p className="text-xs text-slate-600">
-                Por seguridad contable, toda modificación de registros asentados en el Libro Único requiere autorización previa del Pastor.
+                Solicitas autorización al Pastor para editar el registro <strong>{solicitudEdicionLibroModal.id}</strong> ({solicitudEdicionLibroModal.actividad}).
               </p>
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
-                Registro a corregir: <strong className="text-slate-900">{solicitudEdicionLibroModal.id} - {solicitudEdicionLibroModal.actividad}</strong>
-              </div>
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motivo de la corrección</label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motivo de la Corrección</label>
                 <textarea
                   rows="3"
                   required
-                  placeholder="Ej. Error de digitación en el valor o nombre del responsable..."
+                  placeholder="Ej. Error de digitación en el monto o concepto de la factura..."
                   value={motivoEdicionLibroInput}
                   onChange={(e) => setMotivoEdicionLibroInput(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-slate-300 text-xs bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   autoFocus
                 ></textarea>
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setSolicitudEdicionLibroModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-indigo-950 text-white font-bold text-xs hover:bg-indigo-900"
                 >
-                  Enviar Solicitud al Pastor
+                  Enviar al Pastor
                 </button>
               </div>
             </form>
@@ -5913,11 +6001,11 @@ export default function App() {
       )}
 
       {editarLibroModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Corregir Registro del Libro ({editarLibroModal.id})</h3>
-              <button onClick={() => setEditarLibroModal(null)} className="text-indigo-200 hover:text-white">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Corregir Registro ({editarLibroModal.id})</h3>
+              <button onClick={() => setEditarLibroModal(null)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -5930,7 +6018,7 @@ export default function App() {
                     required
                     value={editLibroFecha}
                     onChange={(e) => setEditLibroFecha(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"
                   />
                 </div>
                 <div>
@@ -5940,19 +6028,19 @@ export default function App() {
                     required
                     value={editLibroActividad}
                     onChange={(e) => setEditLibroActividad(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Descripción / Detalle</label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Descripción</label>
                 <input
                   type="text"
                   required
                   value={editLibroDescripcion}
                   onChange={(e) => setEditLibroDescripcion(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"
                 />
               </div>
 
@@ -5963,50 +6051,51 @@ export default function App() {
                   required
                   value={editLibroResponsable}
                   onChange={(e) => setEditLibroResponsable(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
-                    {editarLibroModal.tipo === 'INGRESO' ? 'Valor Ingreso ($)' : 'Valor Entregado ($)'}
+                    {editarLibroModal.tipo === 'INGRESO' ? 'Valor Entrada ($)' : 'Valor Salida ($)'}
                   </label>
                   <input
                     type="number"
                     min="0"
+                    step="100"
                     required
                     value={editLibroMonto}
                     onChange={(e) => setEditLibroMonto(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-indigo-950 bg-white"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold bg-white"
                   />
                 </div>
-
                 {editarLibroModal.tipo === 'EGRESO' && (
                   <div>
                     <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Sobrante Devuelto ($)</label>
                     <input
                       type="number"
                       min="0"
+                      step="100"
                       value={editLibroSobrante}
                       onChange={(e) => setEditLibroSobrante(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-extrabold text-emerald-700 bg-white"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold text-emerald-700 bg-white"
                     />
                   </div>
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditarLibroModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700"
                 >
                   Guardar Corrección
                 </button>
@@ -6016,143 +6105,55 @@ export default function App() {
         </div>
       )}
 
-      {editarUsuarioModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Editar Usuario del Sistema</h3>
-              <button onClick={() => setEditarUsuarioModal(null)} className="text-indigo-200 hover:text-white">
+      {sobranteLibroModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-emerald-700 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Reintegrar Sobrante de Salida a Caja</h3>
+              <button onClick={() => setSobranteLibroModal(null)} className="text-emerald-200 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleGuardarEdicionUsuario} className="p-6 space-y-4">
+            <form onSubmit={handleConfirmarSobranteLibro} className="p-6 space-y-4">
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                <p>Registro: <strong>{sobranteLibroModal.id} • {sobranteLibroModal.actividad}</strong></p>
+                <p>Salida original entregada: <strong>{formatCOP(sobranteLibroModal.montoSalida)}</strong></p>
+                {Number(sobranteLibroModal.montoSobranteDevuelto) > 0 && (
+                  <p className="text-emerald-700 font-bold">Ya devuelto anteriormente: {formatCOP(sobranteLibroModal.montoSobranteDevuelto)}</p>
+                )}
+              </div>
+
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre Completo</label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Valor Sobrante que Regresa a Caja ($)</label>
                 <input
-                  type="text"
+                  type="number"
+                  min="100"
+                  step="100"
                   required
-                  value={editUserNombre}
-                  onChange={(e) => setEditUserNombre(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Usuario (Alias)</label>
-                  <input
-                    type="text"
-                    required
-                    value={editUserAlias}
-                    onChange={(e) => setEditUserAlias(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-mono"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Contraseña / Clave</label>
-                  <input
-                    type="text"
-                    required
-                    value={editUserClave}
-                    onChange={(e) => setEditUserClave(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-mono"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Rol Asignado</label>
-                  <select
-                    value={editUserRol}
-                    onChange={(e) => setEditUserRol(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
-                  >
-                    <option value="RECAUDADOR">Recaudador</option>
-                    <option value="TESORERO">Tesorero(a)</option>
-                    <option value="PASTOR">Pastor</option>
-                    <option value="ADMINISTRADOR">Administrador</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Estado</label>
-                  <select
-                    value={editUserActivo ? 'ACTIVO' : 'INACTIVO'}
-                    onChange={(e) => setEditUserActivo(e.target.value === 'ACTIVO')}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
-                  >
-                    <option value="ACTIVO">Activo</option>
-                    <option value="INACTIVO">Inactivo</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setEditarUsuarioModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
-                >
-                  Guardar Cambios
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {showCambioClaveTesoreroModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Cambiar Mi Contraseña (Tesorería)</h3>
-              <button onClick={() => setShowCambioClaveTesoreroModal(false)} className="text-indigo-200 hover:text-white">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleCambiarClavePropiaTesorero} className="p-6 space-y-4">
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Contraseña Actual</label>
-                <input
-                  type="password"
-                  required
-                  placeholder="••••"
-                  value={claveActualTesInput}
-                  onChange={(e) => setClaveActualTesInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                  placeholder="Ej. 25000"
+                  value={valorSobranteLibroInput}
+                  onChange={(e) => setValorSobranteLibroInput(e.target.value)}
+                  className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-lg font-extrabold text-emerald-700 bg-emerald-50/30"
                   autoFocus
                 />
+                <p className="text-[11px] text-slate-500 mt-1">
+                  Este valor se descontará del gasto neto y se sumará automáticamente al saldo disponible en caja.
+                </p>
               </div>
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Nueva Contraseña</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Escribe tu nueva clave..."
-                  value={claveNuevaTesInput}
-                  onChange={(e) => setClaveNuevaTesInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-mono"
-                />
-              </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setShowCambioClaveTesoreroModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  onClick={() => setSobranteLibroModal(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700"
                 >
-                  Actualizar Mi Clave
+                  Confirmar Reintegro
                 </button>
               </div>
             </form>
@@ -6161,11 +6162,11 @@ export default function App() {
       )}
 
       {showCambioClaveRecaudadorModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
               <h3 className="font-bold text-base">Cambiar Mi Contraseña</h3>
-              <button onClick={() => setShowCambioClaveRecaudadorModal(false)} className="text-indigo-200 hover:text-white">
+              <button onClick={() => setShowCambioClaveRecaudadorModal(false)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -6175,7 +6176,6 @@ export default function App() {
                 <input
                   type="password"
                   required
-                  placeholder="••••"
                   value={claveActualRecInput}
                   onChange={(e) => setClaveActualRecInput(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
@@ -6187,25 +6187,25 @@ export default function App() {
                 <input
                   type="text"
                   required
-                  placeholder="Escribe tu nueva clave..."
+                  placeholder="Escribe tu nueva contraseña..."
                   value={claveNuevaRecInput}
                   onChange={(e) => setClaveNuevaRecInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
                 />
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowCambioClaveRecaudadorModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700"
                 >
-                  Actualizar Mi Clave
+                  Actualizar Clave
                 </button>
               </div>
             </form>
@@ -6213,18 +6213,131 @@ export default function App() {
         </div>
       )}
 
+      {solicitudBorradoModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Solicitar Borrado al Pastor</h3>
+              <button onClick={() => setSolicitudBorradoModal(null)} className="text-slate-400 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form onSubmit={handleEnviarSolicitudBorrado} className="p-6 space-y-4">
+              <p className="text-xs text-slate-600">
+                Por seguridad, el Pastor debe autorizar la eliminación del registro <strong>{solicitudBorradoModal.id}</strong> ({solicitudBorradoModal.actividad}).
+              </p>
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motivo del Borrado</label>
+                <textarea
+                  rows="3"
+                  required
+                  placeholder="Ej. Registro duplicado o monto erróneo..."
+                  value={motivoBorradoInput}
+                  onChange={(e) => setMotivoBorradoInput(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
+                  autoFocus
+                ></textarea>
+              </div>
+              <div className="flex gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setSolicitudBorradoModal(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs hover:bg-amber-700"
+                >
+                  Enviar al Pastor
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {eliminarUsuarioModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-rose-700 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Confirmar Eliminación de Usuario</h3>
+              <button onClick={() => setEliminarUsuarioModal(null)} className="text-rose-200 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              <p className="text-sm text-slate-700">
+                ¿Estás seguro de eliminar permanentemente al usuario <strong>{eliminarUsuarioModal.nombre}</strong> ({eliminarUsuarioModal.usuario})?
+              </p>
+              <div className="flex gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEliminarUsuarioModal(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmarEliminarUsuario}
+                  className="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs hover:bg-rose-700"
+                >
+                  Sí, Eliminar Usuario
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {eliminarItemModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-rose-700 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Eliminar Registro del Libro Único</h3>
+              <button onClick={() => setEliminarItemModal(null)} className="text-rose-200 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              <p className="text-sm text-slate-700">
+                El Pastor ha autorizado el borrado de <strong>{eliminarItemModal.id}</strong> ({eliminarItemModal.actividad}). ¿Confirmas eliminarlo definitivamente?
+              </p>
+              <div className="flex gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setEliminarItemModal(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleEliminarRegistroLibro}
+                  className="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs hover:bg-rose-700"
+                >
+                  Eliminar Definitivamente
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showOlvidoClaveModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Solicitar Restablecimiento de Clave</h3>
-              <button onClick={() => setShowOlvidoClaveModal(false)} className="text-indigo-200 hover:text-white">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Recuperar / Cambiar Contraseña</h3>
+              <button onClick={() => setShowOlvidoClaveModal(false)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleEnviarSolicitudClave} className="p-6 space-y-4">
               <p className="text-xs text-slate-600">
-                Escribe tu usuario para enviar una notificación al Administrador y que autorice el cambio de clave.
+                Ingresa tu usuario. Se enviará una solicitud al <strong>Administrador</strong> para que autorice que asignes una nueva clave.
               </p>
               <div>
                 <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Tu Usuario</label>
@@ -6238,17 +6351,17 @@ export default function App() {
                   autoFocus
                 />
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowOlvidoClaveModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-indigo-950 text-white font-bold text-xs hover:bg-indigo-900"
                 >
                   Enviar Solicitud
                 </button>
@@ -6259,24 +6372,24 @@ export default function App() {
       )}
 
       {showRestablecerClaveModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-emerald-700 text-white px-6 py-4 flex items-center justify-between">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-emerald-700 px-6 py-4 text-white flex justify-between items-center">
               <h3 className="font-bold text-base">Establecer Nueva Contraseña</h3>
-              <button onClick={() => setShowRestablecerClaveModal(false)} className="text-emerald-100 hover:text-white">
+              <button onClick={() => setShowRestablecerClaveModal(false)} className="text-emerald-200 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleConfirmarNuevoCambioClave} className="p-6 space-y-4">
               <p className="text-xs text-slate-600">
-                Si el Administrador ya autorizó tu solicitud, escribe tu usuario y crea tu nueva contraseña.
+                Si el Administrador ya autorizó tu cambio de clave, escribe tu usuario y la nueva contraseña que deseas usar.
               </p>
               <div>
                 <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Tu Usuario</label>
                 <input
                   type="text"
                   required
-                  placeholder="Ej. marta"
+                  placeholder="Ej. marta o tesorero"
                   value={usuarioRestablecerAlias}
                   onChange={(e) => setUsuarioRestablecerAlias(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
@@ -6288,23 +6401,23 @@ export default function App() {
                 <input
                   type="text"
                   required
-                  placeholder="Escribe tu nueva clave..."
+                  placeholder="Nueva contraseña..."
                   value={nuevaClaveInput}
                   onChange={(e) => setNuevaClaveInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white font-bold"
                 />
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowRestablecerClaveModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700"
                 >
                   Guardar Nueva Clave
                 </button>
@@ -6314,115 +6427,44 @@ export default function App() {
         </div>
       )}
 
-      {eliminarUsuarioModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-rose-700 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Eliminar Usuario del Sistema</h3>
-              <button onClick={() => setEliminarUsuarioModal(null)} className="text-rose-200 hover:text-white">
+      {solicitudIncobrableModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-amber-600 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Solicitar Dar de Baja (Incobrable)</h3>
+              <button onClick={() => setSolicitudIncobrableModal(null)} className="text-amber-100 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 space-y-4">
-              <p className="text-sm text-slate-700">
-                ¿Estás seguro de eliminar a <strong className="text-slate-900">{eliminarUsuarioModal.nombre}</strong> ({eliminarUsuarioModal.usuario})?
-              </p>
-              <div className="flex items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setEliminarUsuarioModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="button"
-                  onClick={handleConfirmarEliminarUsuario}
-                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm"
-                >
-                  Sí, Eliminar Usuario
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {eliminarItemModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-rose-700 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Eliminar Registro del Libro</h3>
-              <button onClick={() => setEliminarItemModal(null)} className="text-rose-200 hover:text-white">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-6 space-y-4">
-              <p className="text-sm text-slate-700">
-                El Pastor ya autorizó este borrado. ¿Confirmas eliminar permanentemente <strong className="text-slate-900">{eliminarItemModal.id}</strong> ({eliminarItemModal.actividad})?
-              </p>
-              <div className="flex items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setEliminarItemModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="button"
-                  onClick={handleEliminarRegistroLibro}
-                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm"
-                >
-                  Confirmar Borrado
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {solicitudBorradoModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-amber-700 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Solicitar Permiso de Borrado al Pastor</h3>
-              <button onClick={() => setSolicitudBorradoModal(null)} className="text-amber-100 hover:text-white">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleEnviarSolicitudBorrado} className="p-6 space-y-4">
+            <form onSubmit={handleEnviarSolicitudIncobrable} className="p-6 space-y-4">
               <p className="text-xs text-slate-600">
-                Ningún movimiento del Libro Único puede eliminarse sin la autorización previa del Pastor.
+                Envía esta solicitud a Tesorería para condonar esta deuda y retirarla de la cartera por cobrar.
               </p>
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
-                Registro a borrar: <strong className="text-slate-900">{solicitudBorradoModal.id} - {solicitudBorradoModal.actividad}</strong>
-              </div>
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motivo del Borrado</label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motivo / Justificación</label>
                 <textarea
                   rows="3"
                   required
-                  placeholder="Ej. Registro duplicado por error..."
-                  value={motivoBorradoInput}
-                  onChange={(e) => setMotivoBorradoInput(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-slate-300 text-xs bg-white"
+                  placeholder="Ej. La persona se mudó de ciudad o atraviesa calamidad doméstica..."
+                  value={motivoIncobrableInput}
+                  onChange={(e) => setMotivoIncobrableInput(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   autoFocus
                 ></textarea>
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setSolicitudBorradoModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  onClick={() => setSolicitudIncobrableModal(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-amber-600 text-white font-bold text-xs hover:bg-amber-700"
                 >
-                  Enviar Solicitud al Pastor
+                  Enviar a Tesorería
                 </button>
               </div>
             </form>
@@ -6430,42 +6472,39 @@ export default function App() {
         </div>
       )}
 
-      {solicitudIncobrableModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-amber-700 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Solicitar Baja de Deuda (Incobrable)</h3>
-              <button onClick={() => setSolicitudIncobrableModal(null)} className="text-amber-100 hover:text-white">
+      {solicitudEdicionModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Solicitar Permiso de Edición</h3>
+              <button onClick={() => setSolicitudEdicionModal(null)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleEnviarSolicitudIncobrable} className="p-6 space-y-4">
-              <p className="text-xs text-slate-600">
-                Tesorería revisará tu solicitud para dar de baja esta deuda sin afectarte personalmente.
-              </p>
+            <form onSubmit={handleEnviarSolicitudEdicion} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motivo de la Baja</label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motivo de la Corrección</label>
                 <textarea
                   rows="3"
                   required
-                  placeholder="Ej. La persona se mudó de ciudad o no tiene capacidad de pago..."
-                  value={motivoIncobrableInput}
-                  onChange={(e) => setMotivoIncobrableInput(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-slate-300 text-xs bg-white"
+                  placeholder="Ej. Faltó anotar un comprador o me equivoqué en la cantidad..."
+                  value={motivoSolicitudEdicion}
+                  onChange={(e) => setMotivoSolicitudEdicion(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"
                   autoFocus
                 ></textarea>
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setSolicitudIncobrableModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  onClick={() => setSolicitudEdicionModal(null)}
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-indigo-950 text-white font-bold text-xs"
                 >
                   Enviar Solicitud
                 </button>
@@ -6476,20 +6515,21 @@ export default function App() {
       )}
 
       {abonoModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Registrar Abono de {abonoModal.comprador?.nombre}</h3>
-              <button onClick={() => setAbonoModal(null)} className="text-indigo-200 hover:text-white">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Registrar Abono de Deudor</h3>
+              <button onClick={() => setAbonoModal(null)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleConfirmarAbono} className="p-6 space-y-4">
-              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-1">
-                <div>Saldo Pendiente Actual: <strong className="text-rose-700 text-sm">{formatCOP(abonoModal.saldoPendiente)}</strong></div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+                <p>Persona: <strong>{abonoModal.comprador.nombre}</strong></p>
+                <p>Saldo Pendiente: <strong className="text-rose-700">{formatCOP(abonoModal.saldoPendiente)}</strong></p>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Valor que Abona Ahora ($)</label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Valor del Abono ($)</label>
                 <input
                   type="number"
                   min="100"
@@ -6498,68 +6538,23 @@ export default function App() {
                   required
                   value={valorAbonoInput}
                   onChange={(e) => setValorAbonoInput(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-extrabold text-slate-900 bg-white"
+                  className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-lg font-extrabold text-emerald-700 bg-emerald-50/30"
                   autoFocus
                 />
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setAbonoModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs"
                 >
-                  Guardar Abono
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {solicitudEdicionModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-amber-700 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Solicitar Edición de Recaudo</h3>
-              <button onClick={() => setSolicitudEdicionModal(null)} className="text-amber-100 hover:text-white">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <form onSubmit={handleEnviarSolicitudEdicion} className="p-6 space-y-4">
-              <p className="text-xs text-slate-600">
-                Tesorería autorizará el desbloqueo para que puedas editar compradores y cantidades.
-              </p>
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Motivo de la Solicitud</label>
-                <textarea
-                  rows="3"
-                  required
-                  placeholder="Ej. Faltó anotar un comprador o corregir una cantidad..."
-                  value={motivoSolicitudEdicion}
-                  onChange={(e) => setMotivoSolicitudEdicion(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-slate-300 text-xs bg-white"
-                  autoFocus
-                ></textarea>
-              </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setSolicitudEdicionModal(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm"
-                >
-                  Enviar Solicitud
+                  Confirmar Abono
                 </button>
               </div>
             </form>
@@ -6568,55 +6563,58 @@ export default function App() {
       )}
 
       {arqueoItem && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
-            <div className="bg-indigo-950 text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="font-bold text-base">Arqueo y Conteo Físico</h3>
-              <button onClick={() => setArqueoItem(null)} className="text-indigo-200 hover:text-white">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div className="bg-indigo-950 px-6 py-4 text-white flex justify-between items-center">
+              <h3 className="font-bold text-base">Recibir Dinero y Realizar Arqueo</h3>
+              <button onClick={() => setArqueoItem(null)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleConfirmarArqueo} className="p-6 space-y-4">
-              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-1">
-                <div>Actividad: <strong className="text-slate-900">{arqueoItem.actividad}</strong></div>
-                <div>Recaudador: <strong>{arqueoItem.responsable}</strong></div>
-                <div>Monto Reportado por Recibir: <strong className="text-indigo-950 text-sm">
-                  {formatCOP(Number(arqueoItem.ultimoAbonoReportado) > 0 ? arqueoItem.ultimoAbonoReportado : arqueoItem.montoReportado)}
-                </strong></div>
+              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+                <p className="font-bold text-sm text-slate-900">{arqueoItem.actividad}</p>
+                <p className="text-xs text-slate-500">Responsable: <strong>{arqueoItem.responsable}</strong></p>
+                <div className="pt-2 flex justify-between text-xs border-t border-slate-200 mt-2">
+                  <span>Valor a Recibir en esta entrega:</span>
+                  <strong className="text-indigo-950">
+                    {formatCOP(Number(arqueoItem.ultimoAbonoReportado) > 0 ? Number(arqueoItem.ultimoAbonoReportado) : Number(arqueoItem.montoReportado || 0))}
+                  </strong>
+                </div>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Dinero Físico Contado Ahora ($)</label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Dinero Físico Contado en Caja ($)</label>
                 <input
                   type="number"
                   min="0"
                   required
                   value={montoFisicoContado}
                   onChange={(e) => setMontoFisicoContado(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-extrabold text-slate-900 bg-white"
+                  className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-lg font-extrabold bg-white"
                   autoFocus
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Observación de Arqueo (Opcional)</label>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Observación (Opcional)</label>
                 <input
                   type="text"
-                  placeholder="Nota en caso de diferencia o billetes..."
+                  placeholder="Ej. Billetes completos..."
                   value={notaArqueo}
                   onChange={(e) => setNotaArqueo(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white"
                 />
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setArqueoItem(null)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50"
+                  className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm"
+                  className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700"
                 >
                   Confirmar Recepción
                 </button>
